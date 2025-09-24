@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+
+
+{% block content %}
+<div class="card p-3 mb-4">
+<form method="post">
+{{ form.hidden_tag() }}
+<div class="input-group">
+{{ form.title(class_='form-control', placeholder='New task title') }}
+<button class="btn btn-primary">Add Task</button>
+</div>
+</form>
+</div>
+
+
+{% for task in tasks %}
+{% include '_task.html' %}
+{% else %}
+<p class="text-muted">No tasks yet.</p>
+{% endfor %}
+
+
+<hr>
+<h5>API</h5>
+<pre>GET /api/tasks
+POST /api/tasks {"title": "..."}
+PUT /api/tasks/:id {"completed": true}
+DELETE /api/tasks/:id</pre>
+{% endblock %}
